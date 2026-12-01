@@ -6,6 +6,6 @@ colorlog==6.11.0
 mypy==2.1.0
 pre-commit==4.6.0
 ruff==0.15.17
-setuptools==82.0.1
+setuptools==84.2.1
 wheel
 twine==6.2.0
