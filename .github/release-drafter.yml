@@ -9,8 +9,6 @@ categories:
     when:
       labels:
         - "breaking-change"
-    labels:
-      - "breaking-change"
 
   - title: "New features"
     when:
