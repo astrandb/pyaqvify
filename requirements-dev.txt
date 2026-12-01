@@ -3,7 +3,7 @@ aiohttp
 build
 bump2version==1.0.1
 colorlog==6.11.0
-mypy==2.1.0
+mypy==2.4.1
 pre-commit==4.7.0
 ruff==0.15.22
 setuptools==84.2.1
