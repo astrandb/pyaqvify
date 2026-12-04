@@ -64,7 +64,6 @@ categories:
     when:
       labels:
         - "patch"
-        - "new-feature"
         - "bugfix"
         - "chore"
         - "ci"
@@ -74,6 +73,9 @@ categories:
         - "enhancement"
         - "performance"
         - "refactor"
+        
+  - type: "version-resolver"
+    semver-increment: "patch"
 
 autolabeler:
   - label: "maintenance"
