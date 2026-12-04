@@ -16,6 +16,7 @@ from .model import (
     AqvifyDevices,
     AqvifyHourAggregatedValueList,
 )
+from .throttler import Throttler
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -32,6 +33,7 @@ class AqvifyAPI:
         self.api_key = api_key
         self.websession = websession
         self._rate_limit_attempt = 0
+        self.throttler = Throttler(rate_limit=10, period=60)
 
     async def request(
         self, method: str, endpoint: str, **kwargs: Any
@@ -42,13 +44,14 @@ class AqvifyAPI:
 
         headers["x-api-key"] = self.api_key
         _LOGGER.debug("Request: %s | %s", method, f"{AQVIFY_API}{endpoint}")
-        res = await self.websession.request(
-            method,
-            f"{AQVIFY_API}{endpoint}",
-            **kwargs,
-            headers=headers,
-            timeout=ClientTimeout(total=AIO_TIMEOUT),
-        )
+        async with self.throttler:
+            res = await self.websession.request(
+                method,
+                f"{AQVIFY_API}{endpoint}",
+                **kwargs,
+                headers=headers,
+                timeout=ClientTimeout(total=AIO_TIMEOUT),
+            )
         if res.status >= 400:
             _LOGGER.debug("Response status: %s", res.status)
         if res.status == 401:
